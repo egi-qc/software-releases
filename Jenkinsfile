@@ -18,6 +18,14 @@ def extraOSRepos = ''
 def release_candidate_job_status = ''
 def String[] extra_repository = []
 
+// Setup a Python virtual environment and run the given closure within that environment
+def runInVenv(Closure body) {
+    def venvPath = env.VENV_PATH
+    sh "test -d '${venvPath}' || python3 -m venv '${venvPath}'"
+    withPythonEnv(venvPath) {
+        body()
+    }
+}
 
 pipeline {
     environment {
@@ -39,10 +47,7 @@ pipeline {
         //
         stage('Install dependencies') {
             steps {
-                // Create the venv in $HOME if it doesn't exist yet
-                sh 'test -d "$VENV_PATH" || python3 -m venv "$VENV_PATH"'
-
-                withPythonEnv(env.VENV_PATH) {
+                runInVenv {
                     sh 'pip install -r requirements.txt'
                 }
             }
@@ -53,7 +58,7 @@ pipeline {
         //
         stage('Install dependencies') {
             script {
-                withPythonEnv(venvPath) {
+                runInVenv {
                     sh 'pip install -r requirements.txt'
                 }
             }
@@ -125,7 +130,7 @@ pipeline {
             }
             steps {
                 dir('scripts') {
-                    withPythonEnv('python3') {
+                    runInVenv {
                         script {
                             sh(
                                 returnStdout: true,
@@ -146,7 +151,7 @@ pipeline {
             }
             steps {
                 dir('scripts') {
-                    withPythonEnv('python3') {
+                    runInVenv {
                         script {
                             download_dir = sh(
                                 returnStdout: true,
@@ -274,7 +279,7 @@ pipeline {
             }
             steps {
                 dir('scripts') {
-                    withPythonEnv('python3') {
+                    runInVenv {
                         script {
                             download_dir = sh(
                                 returnStdout: true,
