@@ -39,6 +39,7 @@ pipeline {
     agent {
         dockerfile {
             filename 'Dockerfile.build'
+            args '-u root:root'
         }
     }
     stages {
