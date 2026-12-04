@@ -20,9 +20,10 @@ def String[] extra_repository = []
 
 // Setup a Python virtual environment and run the given closure within that environment
 def runInVenv(Closure body) {
-    def venvPath = env.VENV_PATH
-    sh "test -d '${venvPath}' || python3 -m venv '${venvPath}'"
-    withPythonEnv(venvPath) {
+    def containerHome = sh(script: 'echo -n "$HOME"', returnStdout: true)
+    def venvDir = "${containerHome}/jenkins-venv"
+    sh "test -d '${venvDir}' || python3 -m venv '${venvDir}'"
+    withPythonEnv("${venvDir}/bin/") {
         body()
     }
 }
@@ -33,7 +34,6 @@ pipeline {
         GPG_PRIVATE_KEY_PASSPHRASE = credentials('d8ec011f-236a-404e-a6cb-ac6f9adfae82')
         GPG_PUBLIC_KEY = credentials('eef6cd3d-b410-489d-86fb-349a53abe498')
         NEXUS_CONFIG = credentials('ecfb20e4-0c97-48e3-9e36-50e42b0e59f1')
-        VENV_PATH = "${HOME}/jenkins-venv/"
     }
 
     agent {
