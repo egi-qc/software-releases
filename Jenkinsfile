@@ -18,6 +18,14 @@ def extraOSRepos = ''
 def release_candidate_job_status = ''
 def String[] extra_repository = []
 
+// Setup a Python virtual environment and run the given closure within that environment
+def runInVenv(Closure body) {
+    def venvPath = env.VENV_PATH
+    sh "test -d '${venvPath}' || python3 -m venv '${venvPath}'"
+    withPythonEnv(venvPath) {
+        body()
+    }
+}
 
 pipeline {
     environment {
@@ -25,22 +33,33 @@ pipeline {
         GPG_PRIVATE_KEY_PASSPHRASE = credentials('d8ec011f-236a-404e-a6cb-ac6f9adfae82')
         GPG_PUBLIC_KEY = credentials('eef6cd3d-b410-489d-86fb-349a53abe498')
         NEXUS_CONFIG = credentials('ecfb20e4-0c97-48e3-9e36-50e42b0e59f1')
+        VENV_PATH = "${HOME}/jenkins-venv/"
     }
 
     agent {
         dockerfile {
             filename 'Dockerfile.build'
-            args '--userns=keep-id'
         }
     }
     stages {
         //
-        // Testing branch (product validation)
+        // Install dependencies
         //
         stage('Install dependencies') {
             steps {
-                withPythonEnv('python3') {
-                   sh 'pip3 install --user -r requirements.txt'
+                runInVenv {
+                    sh 'pip install -r requirements.txt'
+                }
+            }
+        }
+
+        //
+        // Testing branch (product validation)
+        //
+        stage('Install dependencies') {
+            script {
+                runInVenv {
+                    sh 'pip install -r requirements.txt'
                 }
             }
         }
@@ -111,7 +130,7 @@ pipeline {
             }
             steps {
                 dir('scripts') {
-                    withPythonEnv('python3') {
+                    runInVenv {
                         script {
                             sh(
                                 returnStdout: true,
@@ -132,7 +151,7 @@ pipeline {
             }
             steps {
                 dir('scripts') {
-                    withPythonEnv('python3') {
+                    runInVenv {
                         script {
                             download_dir = sh(
                                 returnStdout: true,
@@ -260,7 +279,7 @@ pipeline {
             }
             steps {
                 dir('scripts') {
-                    withPythonEnv('python3') {
+                    runInVenv {
                         script {
                             download_dir = sh(
                                 returnStdout: true,
