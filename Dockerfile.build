@@ -1,5 +1,5 @@
 FROM almalinux:9.9
-MAINTAINER Pablo Orviz <orviz@ifca.unican.es>
+LABEL org.opencontainers.image.authors="Pablo Orviz <orviz@ifca.unican.es>, Samuel Bernardo <samuel@lip.pt>"
 
 USER root
 
