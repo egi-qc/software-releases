@@ -30,6 +30,7 @@ pipeline {
     agent {
         dockerfile {
             filename 'Dockerfile.build'
+            args '--userns=keep-id'
         }
     }
     stages {
