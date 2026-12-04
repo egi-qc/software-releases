@@ -31,7 +31,7 @@ WORKDIR $HOME
 COPY --chown=jenkins:jenkins rpms/.rpmmacros $HOME/.rpmmacros
 
 # Install python requirements
-COPY COPY --chown=jenkins:jenkins ./requirements.txt ./
+COPY --chown=jenkins:jenkins ./requirements.txt ./
 RUN pip3 install --user -r requirements.txt && rm ./requirements.txt
 
 
