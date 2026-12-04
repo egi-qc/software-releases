@@ -28,10 +28,10 @@ RUN sed --in-place 's/^#\s*\(%wheel\s\+ALL=(ALL)\s\+NOPASSWD:\s\+ALL\)/\1/' /etc
 USER jenkins
 WORKDIR $HOME
 
-COPY rpms/.rpmmacros $HOME/.rpmmacros
+COPY --chown=jenkins:jenkins rpms/.rpmmacros $HOME/.rpmmacros
 
 # Install python requirements
-COPY ./requirements.txt ./
+COPY COPY --chown=jenkins:jenkins ./requirements.txt ./
 RUN pip3 install --user -r requirements.txt && rm ./requirements.txt
 
 
