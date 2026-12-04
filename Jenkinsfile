@@ -43,23 +43,14 @@ pipeline {
     }
     stages {
         //
-        // Install dependencies
-        //
-        stage('Install dependencies') {
-            steps {
-                runInVenv {
-                    sh 'pip install -r requirements.txt'
-                }
-            }
-        }
-
-        //
         // Testing branch (product validation)
         //
         stage('Install dependencies') {
-            script {
-                runInVenv {
-                    sh 'pip install -r requirements.txt'
+            steps {
+                script {
+                    runInVenv {
+                        sh 'pip install -r requirements.txt'
+                    }
                 }
             }
         }
