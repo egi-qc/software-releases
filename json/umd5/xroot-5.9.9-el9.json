@@ -25,27 +25,27 @@
             "repositoryURL": "sw/production/umd/5/al9/release/x86_64",
             "gpgkey": "https://repository.egi.eu/repository/umd/5/UMD-5-RPM-PGP-KEY",
             "rpms": [
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/p/python3-xrootd-5.9.9-1.el9.x86_64.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-5.9.9-1.el9.x86_64.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-client-5.9.9-1.el9.x86_64.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-client-devel-5.9.9-1.el9.x86_64.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-client-libs-5.9.9-1.el9.x86_64.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-devel-5.9.9-1.el9.x86_64.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-doc-5.9.9-1.el9.noarch.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-fuse-5.9.9-1.el9.x86_64.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-libs-5.9.9-1.el9.x86_64.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-private-devel-5.9.9-1.el9.x86_64.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-s3-http-0.6.9-1.el9.x86_64.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-scitokens-5.9.9-1.el9.x86_64.rpm", 
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-selinux-5.9.9-1.el9.noarch.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-server-5.9.9-1.el9.x86_64.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-server-devel-5.9.9-1.el9.x86_64.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-server-libs-5.9.9-1.el9.x86_64.rpm",
-                "http://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-voms-5.9.9-1.el9.x86_64.rpm"
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/p/python3-xrootd-5.9.9-1.el9.x86_64.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-5.9.9-1.el9.x86_64.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-client-5.9.9-1.el9.x86_64.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-client-devel-5.9.9-1.el9.x86_64.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-client-libs-5.9.9-1.el9.x86_64.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-devel-5.9.9-1.el9.x86_64.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-doc-5.9.9-1.el9.noarch.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-fuse-5.9.9-1.el9.x86_64.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-libs-5.9.9-1.el9.x86_64.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-private-devel-5.9.9-1.el9.x86_64.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-s3-http-0.6.9-1.el9.x86_64.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-scitokens-5.9.9-1.el9.x86_64.rpm", 
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-selinux-5.9.9-1.el9.noarch.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-server-5.9.9-1.el9.x86_64.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-server-devel-5.9.9-1.el9.x86_64.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-server-libs-5.9.9-1.el9.x86_64.rpm",
+                "https://ftp.fi.muni.cz/pub/linux/fedora/epel/9/Everything/x86_64/Packages/x/xrootd-voms-5.9.9-1.el9.x86_64.rpm"
 
                                          ]
         }
     ],
     "softwareConfigurationLink": "",
-    "dummy" : "count 1"
+    "dummy" : "count 2"
 }
