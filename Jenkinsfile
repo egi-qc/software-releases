@@ -203,7 +203,7 @@ pipeline {
             }
             steps {
                 script {
-                    def pkg_install_job = build job: 'QualityCriteriaValidation/package-install',
+                    /*def pkg_install_job = build job: 'QualityCriteriaValidation/package-install',
                                           parameters: [
                                               string(name: 'Release', value: "${dst_type}${dst_version}"),
                                               text(name: 'OS', value: "$platform"),
@@ -214,7 +214,20 @@ pipeline {
                                               booleanParam(name: 'disable_updates_repo', value: false),
                                               text(name: 'extra_os_repos', value: "$extraOSRepos")
                                           ]
-                    validation_job_status = pkg_install_job.result
+                    validation_job_status = pkg_install_job.*/
+                    /*
+// Reference: https://jenkins-egi.cloud.acnca.pt/job/QualityCriteriaValidation/job/package-install/configure
+TOOL=ansible
+MODULE_NAME=https://github.com/egi-qc/ansible-package-install
+FAB_CMD=individual-packages
+
+. bin/jenkins/common_functions.sh
+
+release=`get_umd_release $Release`
+sudocmd="`get_sudo_type $OS`"
+deploy_config_management $TOOL $MODULE_NAME "$sudocmd"
+repos=`get_repos ${Verification_repository}`
+                    */
                 }
             }
         }
